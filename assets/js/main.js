@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Mobile Menu Toggle
-    const navToggle = document.getElementById('nav-toggle');
-    const navMenu = document.getElementById('nav-menu');
+    const navToggle = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav');
 
     if (navToggle && navMenu) {
         navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('show-menu');
+            navMenu.classList.toggle('active');
         });
     }
 
@@ -23,6 +23,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. FAQ Accordion
     const faqItems = document.querySelectorAll('.faq__item');
     
+    // 4. Auto scroll services grid
+    const servicesGrid = document.querySelector('.services__grid');
+    if (servicesGrid) {
+        setInterval(() => {
+            // Scroll to the right
+            servicesGrid.scrollBy({ left: 1, behavior: 'auto' });
+            
+            // If reached the end, snap back to start
+            if (servicesGrid.scrollLeft >= (servicesGrid.scrollWidth - servicesGrid.clientWidth)) {
+                servicesGrid.scrollLeft = 0;
+            }
+        }, 30); // smooth continuous sliding
+    }
     faqItems.forEach(item => {
         const header = item.querySelector('.faq__header');
         
